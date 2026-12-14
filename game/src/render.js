@@ -11,7 +11,7 @@ export const PIER_Y = 548, WATER_Y = 560;
 function text(ctx, s, x, y, size = 20, colour = '#fff', align = 'left', weight = 700) {
   ctx.font = `${weight} ${size}px "Trebuchet MS", Verdana, sans-serif`;
   ctx.textAlign = align; ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(20,16,44,0.55)'; ctx.fillText(s, x + 2, y + 2);
+  ctx.fillStyle = 'rgba(20,16,44,0.28)'; ctx.fillText(s, x + 1, y + 1);
   ctx.fillStyle = colour; ctx.fillText(s, x, y);
 }
 function panel(ctx, x, y, w, h, fill = 'rgba(255,248,232,0.96)') {
@@ -299,7 +299,7 @@ function drawHud(ctx, lake) {
     ['🪙 ' + lake.coins, '#ffd54a'],
     ['🎣 ' + lake.caught + '/' + lake.casts + ' casts', '#fff'],
     ['📖 Species ' + lake.speciesFound() + '/24', '#b8f0dc'],
-    ['Day ' + lake.dayWorth() + ' 🪙 · ' + lake.dayKg + ' kg', '#ffc9d9'],
+    ['Day worth ' + lake.dayWorth() + ' 🪙 · ' + lake.dayKg + ' kg', '#ffc9d9'],
   ];
   let cx = W - 18;
   ctx.font = '800 19px "Trebuchet MS", Verdana, sans-serif';
@@ -386,8 +386,8 @@ function drawShop(ctx, lake) {
 }
 
 function drawGuide(ctx, lake) {
-  callout(ctx, 1, 320, 296, 'Perfect hook lights a lantern', 268, 400);
-  callout(ctx, 2, 640, 300, 'Chain x' + Math.max(1, lake.chain) + ': rarer fish, x' + (1 + Math.max(1, lake.chain) * 0.25).toFixed(2) + ' value', LANTERN_X(Math.max(0, lake.chain - 1)), PIER_Y - 96);
+  callout(ctx, 1, 285, 296, 'Perfect hook → lantern lit', 268, 400);
+  callout(ctx, 2, 680, 300, 'Chain x' + Math.max(1, lake.chain) + ': rarer fish · x' + (1 + Math.max(1, lake.chain) * 0.25).toFixed(2), LANTERN_X(Math.max(0, lake.chain - 1)), PIER_Y - 96);
   callout(ctx, 3, 980, 372, 'Keep tension in the green', 1045, 290);
   callout(ctx, 4, 1010, 470, 'Fish on the line — land it!', lake.hooked ? lake.hooked.x : 820, lake.hooked ? lake.hooked.y : 640);
   callout(ctx, 5, 300, 700, '24 fish · 6 spots · log & shop', 492, PIER_Y - 30);
